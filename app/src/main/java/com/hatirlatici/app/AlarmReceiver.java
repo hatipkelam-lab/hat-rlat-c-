@@ -9,6 +9,9 @@ public class AlarmReceiver extends BroadcastReceiver {
     public void onReceive(Context c, Intent intent) {
         Task t = Store.find(c, intent.getIntExtra("id", -1));
         if (t == null || t.status == Task.DONE) return;
-        Notifier.show(c, t);
+        boolean doneToday = t.daily && t.doneDay == Util.startOfDay(System.currentTimeMillis());
+        if (!doneToday) Notifier.show(c, t);
+        // Her gün işlerde bir sonraki günün alarmını kur
+        if (t.daily) Scheduler.schedule(c, t);
     }
 }

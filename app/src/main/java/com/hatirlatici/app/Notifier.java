@@ -30,7 +30,7 @@ public class Notifier {
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent po = PendingIntent.getActivity(c, t.id, open, FLAGS);
 
-        String body = "Bunu yapacaktın. Yaptın mı?";
+        String body = t.daily ? "Bugün bunu yaptın mı?" : "Bunu yapacaktın. Yaptın mı?";
         Notification n = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notif)
                 .setColor(BORDO)
